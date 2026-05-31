@@ -1,0 +1,198 @@
+name: AiSignalLight
+
+options:
+  minimumXcodeGenVersion: 2.44.1
+  bundleIdPrefix: com.shiguanghuxian
+  deploymentTarget:
+    macOS: "13.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: 5.9
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    DEVELOPMENT_LANGUAGE: en
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+
+targets:
+  AiSignalLightCore:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/AiSignalLightCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLightCore
+        PRODUCT_NAME: AiSignalLightCore
+        SKIP_INSTALL: YES
+
+  AiSignalLightAppSupport:
+    type: library.static
+    platform: macOS
+    sources:
+      - path: Sources/AiSignalLightAppSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLightAppSupport
+        PRODUCT_NAME: AiSignalLightAppSupport
+        SKIP_INSTALL: YES
+
+  aisignalctl:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources/aisignalctl
+    dependencies:
+      - target: AiSignalLightCore
+    info:
+      path: Xcode/aisignalctl-Info.plist
+      properties:
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLight.aisignalctl
+        PRODUCT_NAME: aisignalctl
+        CODE_SIGN_ENTITLEMENTS: Entitlements/aisignalctl.entitlements
+        OTHER_SWIFT_FLAGS: $(inherited) -parse-as-library
+        SKIP_INSTALL: YES
+
+  AiSignalLight:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/AiSignalLight
+        excludes:
+          - Resources/**
+      - path: Sources/AiSignalLight/Resources
+        buildPhase: resources
+      - path: Resources/AppIcon.icns
+        buildPhase: resources
+      - path: Resources
+        buildPhase: resources
+        includes:
+          - "*.lproj/InfoPlist.strings"
+    dependencies:
+      - target: AiSignalLightCore
+      - target: AiSignalLightAppSupport
+      - target: aisignalctl
+        link: false
+        embed: false
+    info:
+      path: Xcode/AiSignalLight-Info.plist
+      properties:
+        CFBundleDevelopmentRegion: $(DEVELOPMENT_LANGUAGE)
+        CFBundleDisplayName: AI Signal Light
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIconFile: AppIcon
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: "6.0"
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        NSHighResolutionCapable: true
+        NSHumanReadableCopyright: Copyright © 2026 shiguanghuxian. All rights reserved.
+        NSPrincipalClass: NSApplication
+    postBuildScripts:
+      - name: Embed aisignalctl
+        script: |
+          set -euo pipefail
+
+          helper_source="$BUILT_PRODUCTS_DIR/aisignalctl"
+          helper_dest="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/MacOS/aisignalctl"
+
+          if [[ ! -f "$helper_source" ]]; then
+            echo "error: missing helper executable at $helper_source" >&2
+            exit 1
+          fi
+
+          mkdir -p "$(dirname "$helper_dest")"
+          cp "$helper_source" "$helper_dest"
+          chmod +x "$helper_dest"
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/aisignalctl
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/aisignalctl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLight
+        PRODUCT_NAME: AiSignalLight
+        PRODUCT_BUNDLE_PACKAGE_TYPE: APPL
+        CODE_SIGN_ENTITLEMENTS: Entitlements/AiSignalLight.entitlements
+        SKIP_INSTALL: NO
+
+  AiSignalLightCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/AiSignalLightCoreTests
+    dependencies:
+      - target: AiSignalLightCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLightCoreTests
+        PRODUCT_NAME: AiSignalLightCoreTests
+        SKIP_INSTALL: YES
+
+  AiSignalLightAppSupportTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/AiSignalLightAppSupportTests
+    dependencies:
+      - target: AiSignalLightAppSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shiguanghuxian.AiSignalLightAppSupportTests
+        PRODUCT_NAME: AiSignalLightAppSupportTests
+        SKIP_INSTALL: YES
+
+schemes:
+  AiSignalLight:
+    build:
+      targets:
+        AiSignalLight: all
+    run:
+      config: Debug
+      executable: AiSignalLight
+    archive:
+      config: Release
+    test:
+      config: Debug
+      targets:
+        - AiSignalLightCoreTests
+        - AiSignalLightAppSupportTests
+
+  aisignalctl:
+    build:
+      targets:
+        aisignalctl: all
+    run:
+      config: Debug
+      executable: aisignalctl
+
+  AiSignalLightCore:
+    build:
+      targets:
+        AiSignalLightCore: all
+    test:
+      config: Debug
+      targets:
+        - AiSignalLightCoreTests

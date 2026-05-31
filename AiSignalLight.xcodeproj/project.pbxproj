@@ -1,0 +1,1183 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		036ABDB5E44F27A6581CDE81 /* HookConfigurationInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2712389999DE24EB8802F0F /* HookConfigurationInstaller.swift */; };
+		1376EF2EBB4FDFD02DECBEDC /* AppLanguage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E2AF5AEDCB34805338362A9 /* AppLanguage.swift */; };
+		1382F4A8C9E6663883B436FA /* LocalizedAppMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47D06B2EF20A795E6DC1CD2D /* LocalizedAppMessage.swift */; };
+		223FFA4FDE46668C7A1F5E4F /* CodexHookMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1970C6C8C2EE895E38881737 /* CodexHookMapper.swift */; };
+		2B0F519440C4953367BE6ECC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 788971DE232F133AFE912477 /* Localizable.strings */; };
+		2B3F859E8F9F1CE2ED228333 /* AppPaths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DB727B8FD4852F41FA82543 /* AppPaths.swift */; };
+		39F14243C4FE3CF9D00B8A21 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = BDF1DB505D038DC72EB67897 /* AppIcon.icns */; };
+		3B85CF528E92B2791B884AD5 /* AiSignalLightApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1438AA4B35020FC273031AAC /* AiSignalLightApp.swift */; };
+		3E15FD85446EBCDE11E7A3CD /* WorkingTraceAnimation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45855C7361B5832FC6E7AD6C /* WorkingTraceAnimation.swift */; };
+		3E2B63878A6A875418B7F965 /* SignalKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FACF2DAD0E343F6F49A32AE /* SignalKind.swift */; };
+		4A4A8D383206E267535333F8 /* SessionFolderAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6932CA8B92C423607A6B33EC /* SessionFolderAccessStore.swift */; };
+		5541027AEE71D06CF7BD184F /* OverlayPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57417BBB321163B1F3CF0693 /* OverlayPanelController.swift */; };
+		57764DDC5EF6B1D692CE4597 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 423E3A51922D9BF8B3C04DD1 /* InfoPlist.strings */; };
+		5FF1514BD2D21E3834E6DCF4 /* PasteboardWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1F18446DFEB542FE42011B /* PasteboardWriter.swift */; };
+		6118708D7FEA8F73EC3FE7C0 /* IndicatorBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35A90B0E7742E8C0D1D2848C /* IndicatorBarView.swift */; };
+		634F81E4D818344254A63DA0 /* libAiSignalLightAppSupport.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 08543B6563861E0FC6AF918E /* libAiSignalLightAppSupport.a */; };
+		668A933CB060B51BCCEE9E6C /* LocalizationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67EA700515B56F62B726E5EF /* LocalizationStore.swift */; };
+		8737EEE9340584986BF7BC54 /* SignalColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 310F680D034F3F89A2BB2558 /* SignalColors.swift */; };
+		9BB970AF8ACAA45CC35B8471 /* ScreenGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F93E74B576C3D45EC32487 /* ScreenGeometry.swift */; };
+		C0CA14D1EA3A153C75BD5B0F /* SessionFolderAccessStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6297FEAAC92E7B4015C4BF3B /* SessionFolderAccessStoreTests.swift */; };
+		C348151E521DFE78AEBA8BCB /* libAiSignalLightAppSupport.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 08543B6563861E0FC6AF918E /* libAiSignalLightAppSupport.a */; };
+		C36344E8E3B3320E933123E6 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB133084AD65C6E89E09D734 /* AppDelegate.swift */; };
+		C3A94885F91000C9BE48D5C1 /* SettingsPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4402FFC695B354F664A13EF6 /* SettingsPopoverView.swift */; };
+		C830E28610F7ADBB2B9E10BF /* SignalCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C1C07A8D0742E2ED51A646 /* SignalCoreTests.swift */; };
+		C848720F3A07A951E16BABE3 /* SignalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E569C609490E196F648D21D /* SignalStore.swift */; };
+		D99B0D7100A7ADBF10741389 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = B819BC1714B94DF05ACF789F /* main.swift */; };
+		DC9C3143C2F00572D6D3EC10 /* HookConfigurationAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 996DCCA7352FB4A3068D3BF0 /* HookConfigurationAccessStore.swift */; };
+		DD65BE0344246CBF159925FD /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CED0813492ECD80C2D124C5 /* L10n.swift */; };
+		E3AB772D1E80E347E525DE80 /* libAiSignalLightCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */; };
+		E500CEFD8395325BC9EA443C /* SignalStateStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3B96C85C792973CC0F2276 /* SignalStateStore.swift */; };
+		E91E51906CDEA7346BD16C2E /* SessionAggregator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E4E5D96CCEF72583BCD5524 /* SessionAggregator.swift */; };
+		EC390648C52DE1F0A596D5E4 /* LocalizedSignalText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77958E6467C64304E7B21548 /* LocalizedSignalText.swift */; };
+		EE0B5E47D62D2945E3769991 /* RuntimeInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4FB23AD02CE365DED094262 /* RuntimeInfo.swift */; };
+		F0B2DEBB8C148606F5C9644D /* libAiSignalLightCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */; };
+		F234D1BF2BF5F2671D11FFC2 /* libAiSignalLightCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */; };
+		FD18E99A1F42659C441E05F8 /* SignalDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3148443028402C8F2FA36D /* SignalDocument.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		18D8BF4C1B782E9C509E7CB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6288F918CFAD6F3C6C9FC5F7;
+			remoteInfo = aisignalctl;
+		};
+		2D58CC859DDD9320EC24E95A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4A82FE26935D93E3E24091C;
+			remoteInfo = AiSignalLightCore;
+		};
+		71DB5F02E81F38845FFA7463 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4A82FE26935D93E3E24091C;
+			remoteInfo = AiSignalLightCore;
+		};
+		91AC90385C10EB6CEB83618F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C4A82FE26935D93E3E24091C;
+			remoteInfo = AiSignalLightCore;
+		};
+		9DF86802CCDAD585495D3B39 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2632B49F58EA734E7E62C22E;
+			remoteInfo = AiSignalLightAppSupport;
+		};
+		F6723D0885724607CA7A62B3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 422C9D70501301494FA80AEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2632B49F58EA734E7E62C22E;
+			remoteInfo = AiSignalLightAppSupport;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		08543B6563861E0FC6AF918E /* libAiSignalLightAppSupport.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libAiSignalLightAppSupport.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		0B3148443028402C8F2FA36D /* SignalDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalDocument.swift; sourceTree = "<group>"; };
+		0DB727B8FD4852F41FA82543 /* AppPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPaths.swift; sourceTree = "<group>"; };
+		1438AA4B35020FC273031AAC /* AiSignalLightApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiSignalLightApp.swift; sourceTree = "<group>"; };
+		160D5C0B099495F3EB7771EC /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		1970C6C8C2EE895E38881737 /* CodexHookMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexHookMapper.swift; sourceTree = "<group>"; };
+		1CED0813492ECD80C2D124C5 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		2B4803AE0EC4536DF8CF18F6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2E4E5D96CCEF72583BCD5524 /* SessionAggregator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionAggregator.swift; sourceTree = "<group>"; };
+		310F680D034F3F89A2BB2558 /* SignalColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalColors.swift; sourceTree = "<group>"; };
+		35A90B0E7742E8C0D1D2848C /* IndicatorBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorBarView.swift; sourceTree = "<group>"; };
+		4402FFC695B354F664A13EF6 /* SettingsPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPopoverView.swift; sourceTree = "<group>"; };
+		45855C7361B5832FC6E7AD6C /* WorkingTraceAnimation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkingTraceAnimation.swift; sourceTree = "<group>"; };
+		45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libAiSignalLightCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		46C1C07A8D0742E2ED51A646 /* SignalCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalCoreTests.swift; sourceTree = "<group>"; };
+		47D06B2EF20A795E6DC1CD2D /* LocalizedAppMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedAppMessage.swift; sourceTree = "<group>"; };
+		57417BBB321163B1F3CF0693 /* OverlayPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayPanelController.swift; sourceTree = "<group>"; };
+		6297FEAAC92E7B4015C4BF3B /* SessionFolderAccessStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFolderAccessStoreTests.swift; sourceTree = "<group>"; };
+		67EA700515B56F62B726E5EF /* LocalizationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationStore.swift; sourceTree = "<group>"; };
+		6932CA8B92C423607A6B33EC /* SessionFolderAccessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionFolderAccessStore.swift; sourceTree = "<group>"; };
+		6E2AF5AEDCB34805338362A9 /* AppLanguage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguage.swift; sourceTree = "<group>"; };
+		6E569C609490E196F648D21D /* SignalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalStore.swift; sourceTree = "<group>"; };
+		77958E6467C64304E7B21548 /* LocalizedSignalText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizedSignalText.swift; sourceTree = "<group>"; };
+		7B7AD329E275677411BB2B16 /* AiSignalLightCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AiSignalLightCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		7E993CB4DDD6F9A62C60819C /* AiSignalLight.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AiSignalLight.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		996DCCA7352FB4A3068D3BF0 /* HookConfigurationAccessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookConfigurationAccessStore.swift; sourceTree = "<group>"; };
+		9F1F18446DFEB542FE42011B /* PasteboardWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasteboardWriter.swift; sourceTree = "<group>"; };
+		9FACF2DAD0E343F6F49A32AE /* SignalKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalKind.swift; sourceTree = "<group>"; };
+		A6F93E74B576C3D45EC32487 /* ScreenGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenGeometry.swift; sourceTree = "<group>"; };
+		B819BC1714B94DF05ACF789F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		BB133084AD65C6E89E09D734 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		BDF1DB505D038DC72EB67897 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		C32B60792060ABCC2687E09E /* aisignalctl */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = aisignalctl; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB3B96C85C792973CC0F2276 /* SignalStateStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalStateStore.swift; sourceTree = "<group>"; };
+		E2712389999DE24EB8802F0F /* HookConfigurationInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HookConfigurationInstaller.swift; sourceTree = "<group>"; };
+		ECDF3AC407D2D71757ABC81D /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		F4FB23AD02CE365DED094262 /* RuntimeInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeInfo.swift; sourceTree = "<group>"; };
+		FB51F924F7F6C9B262079F9E /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		FC110378B9BCD73AF2EF4F44 /* AiSignalLightAppSupportTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AiSignalLightAppSupportTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1051C0FA502AD23905D8A187 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F0B2DEBB8C148606F5C9644D /* libAiSignalLightCore.a in Frameworks */,
+				C348151E521DFE78AEBA8BCB /* libAiSignalLightAppSupport.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		35E3CE6A50504C53DC0072AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E3AB772D1E80E347E525DE80 /* libAiSignalLightCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3A99D7DE27E8018FCF420512 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F234D1BF2BF5F2671D11FFC2 /* libAiSignalLightCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A73BEC958FFCA40DF971D3D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				634F81E4D818344254A63DA0 /* libAiSignalLightAppSupport.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		160D76FABBA8E58526A96D8A /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				47D06B2EF20A795E6DC1CD2D /* LocalizedAppMessage.swift */,
+				9F1F18446DFEB542FE42011B /* PasteboardWriter.swift */,
+				F4FB23AD02CE365DED094262 /* RuntimeInfo.swift */,
+				310F680D034F3F89A2BB2558 /* SignalColors.swift */,
+				45855C7361B5832FC6E7AD6C /* WorkingTraceAnimation.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		3692A944BBC851C0AB53A063 /* aisignalctl */ = {
+			isa = PBXGroup;
+			children = (
+				B819BC1714B94DF05ACF789F /* main.swift */,
+			);
+			path = aisignalctl;
+			sourceTree = "<group>";
+		};
+		3B4FC4C92232ABFAEA061D87 /* AiSignalLight */ = {
+			isa = PBXGroup;
+			children = (
+				99AC8F0D4ECDD1EB9680D2BF /* App */,
+				E01E903E2A36F581365CED24 /* Localization */,
+				7EE06E0412FDB9474970591C /* Resources */,
+				B3B59F36C7865989060A4C96 /* Services */,
+				CAAD804E2C447EEEA5C2DDE0 /* Stores */,
+				160D76FABBA8E58526A96D8A /* Support */,
+				841008A5B45A78E3A9D981F7 /* Views */,
+			);
+			path = AiSignalLight;
+			sourceTree = "<group>";
+		};
+		4252D1E19E5F1B480D5D6F63 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BDF1DB505D038DC72EB67897 /* AppIcon.icns */,
+				423E3A51922D9BF8B3C04DD1 /* InfoPlist.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		432ADE86212E0CA9A50D8A1C /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				73913ACB96FE4E89DD5D2AE7 /* AiSignalLightAppSupportTests */,
+				FC722B02D61E398D57707763 /* AiSignalLightCoreTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		459F5072BF83DDE57082E691 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0B3148443028402C8F2FA36D /* SignalDocument.swift */,
+				9FACF2DAD0E343F6F49A32AE /* SignalKind.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		4779BA4DB2BBB6ABEF531D4C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C32B60792060ABCC2687E09E /* aisignalctl */,
+				7E993CB4DDD6F9A62C60819C /* AiSignalLight.app */,
+				FC110378B9BCD73AF2EF4F44 /* AiSignalLightAppSupportTests.xctest */,
+				7B7AD329E275677411BB2B16 /* AiSignalLightCoreTests.xctest */,
+				08543B6563861E0FC6AF918E /* libAiSignalLightAppSupport.a */,
+				45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		64F047D3B2C996293DC694E2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				6932CA8B92C423607A6B33EC /* SessionFolderAccessStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		66EF4F05DB0C3C42ACAC268E /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3692A944BBC851C0AB53A063 /* aisignalctl */,
+				3B4FC4C92232ABFAEA061D87 /* AiSignalLight */,
+				DD658FB28FAD3CB6968765BE /* AiSignalLightAppSupport */,
+				A6BD180C08EF5860DA026A7A /* AiSignalLightCore */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		73913ACB96FE4E89DD5D2AE7 /* AiSignalLightAppSupportTests */ = {
+			isa = PBXGroup;
+			children = (
+				6297FEAAC92E7B4015C4BF3B /* SessionFolderAccessStoreTests.swift */,
+			);
+			path = AiSignalLightAppSupportTests;
+			sourceTree = "<group>";
+		};
+		7EE06E0412FDB9474970591C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				788971DE232F133AFE912477 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		841008A5B45A78E3A9D981F7 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				35A90B0E7742E8C0D1D2848C /* IndicatorBarView.swift */,
+				4402FFC695B354F664A13EF6 /* SettingsPopoverView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		99AC8F0D4ECDD1EB9680D2BF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				1438AA4B35020FC273031AAC /* AiSignalLightApp.swift */,
+				BB133084AD65C6E89E09D734 /* AppDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A6BD180C08EF5860DA026A7A /* AiSignalLightCore */ = {
+			isa = PBXGroup;
+			children = (
+				459F5072BF83DDE57082E691 /* Models */,
+				C7A5812B40654FE7FCE79968 /* Services */,
+			);
+			path = AiSignalLightCore;
+			sourceTree = "<group>";
+		};
+		B3B59F36C7865989060A4C96 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				996DCCA7352FB4A3068D3BF0 /* HookConfigurationAccessStore.swift */,
+				57417BBB321163B1F3CF0693 /* OverlayPanelController.swift */,
+				A6F93E74B576C3D45EC32487 /* ScreenGeometry.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		C7A5812B40654FE7FCE79968 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0DB727B8FD4852F41FA82543 /* AppPaths.swift */,
+				1970C6C8C2EE895E38881737 /* CodexHookMapper.swift */,
+				E2712389999DE24EB8802F0F /* HookConfigurationInstaller.swift */,
+				2E4E5D96CCEF72583BCD5524 /* SessionAggregator.swift */,
+				CB3B96C85C792973CC0F2276 /* SignalStateStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CAAD804E2C447EEEA5C2DDE0 /* Stores */ = {
+			isa = PBXGroup;
+			children = (
+				6E569C609490E196F648D21D /* SignalStore.swift */,
+			);
+			path = Stores;
+			sourceTree = "<group>";
+		};
+		DD658FB28FAD3CB6968765BE /* AiSignalLightAppSupport */ = {
+			isa = PBXGroup;
+			children = (
+				64F047D3B2C996293DC694E2 /* Services */,
+			);
+			path = AiSignalLightAppSupport;
+			sourceTree = "<group>";
+		};
+		E01E903E2A36F581365CED24 /* Localization */ = {
+			isa = PBXGroup;
+			children = (
+				6E2AF5AEDCB34805338362A9 /* AppLanguage.swift */,
+				1CED0813492ECD80C2D124C5 /* L10n.swift */,
+				67EA700515B56F62B726E5EF /* LocalizationStore.swift */,
+				77958E6467C64304E7B21548 /* LocalizedSignalText.swift */,
+			);
+			path = Localization;
+			sourceTree = "<group>";
+		};
+		F06DCCE410A1F5EF22512A26 = {
+			isa = PBXGroup;
+			children = (
+				4252D1E19E5F1B480D5D6F63 /* Resources */,
+				66EF4F05DB0C3C42ACAC268E /* Sources */,
+				432ADE86212E0CA9A50D8A1C /* Tests */,
+				4779BA4DB2BBB6ABEF531D4C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FC722B02D61E398D57707763 /* AiSignalLightCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				46C1C07A8D0742E2ED51A646 /* SignalCoreTests.swift */,
+			);
+			path = AiSignalLightCoreTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2632B49F58EA734E7E62C22E /* AiSignalLightAppSupport */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 246791D2141057F61A62ACD9 /* Build configuration list for PBXNativeTarget "AiSignalLightAppSupport" */;
+			buildPhases = (
+				62E58220B45C3F52C3787E85 /* Sources */,
+				5E9D7A40C94FB45E38809E1C /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AiSignalLightAppSupport;
+			packageProductDependencies = (
+			);
+			productName = AiSignalLightAppSupport;
+			productReference = 08543B6563861E0FC6AF918E /* libAiSignalLightAppSupport.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		30321F82877C567213C73B6B /* AiSignalLight */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1AA2B45E825F8FDD64ABD528 /* Build configuration list for PBXNativeTarget "AiSignalLight" */;
+			buildPhases = (
+				6AE9ABCDD16267C6AEB727A1 /* Sources */,
+				AA5893AAE1E9A80447482445 /* Resources */,
+				1051C0FA502AD23905D8A187 /* Frameworks */,
+				1BABD1B4179F31C80B3295DD /* Embed aisignalctl */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7646078E3CC941A3E6E24CE4 /* PBXTargetDependency */,
+				AB4564A90B0275B478432C69 /* PBXTargetDependency */,
+				5FEF9931EC2C5C3BF2EDBD40 /* PBXTargetDependency */,
+			);
+			name = AiSignalLight;
+			packageProductDependencies = (
+			);
+			productName = AiSignalLight;
+			productReference = 7E993CB4DDD6F9A62C60819C /* AiSignalLight.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4CE096D26B65668BD34291B1 /* AiSignalLightCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 295148F4D5C7C09567BA4D13 /* Build configuration list for PBXNativeTarget "AiSignalLightCoreTests" */;
+			buildPhases = (
+				A5F62199134C09EFFC9BD5D6 /* Sources */,
+				35E3CE6A50504C53DC0072AC /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				01E042E403C97EC238BCC61F /* PBXTargetDependency */,
+			);
+			name = AiSignalLightCoreTests;
+			packageProductDependencies = (
+			);
+			productName = AiSignalLightCoreTests;
+			productReference = 7B7AD329E275677411BB2B16 /* AiSignalLightCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		6288F918CFAD6F3C6C9FC5F7 /* aisignalctl */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97D6426EAF5559882D593B04 /* Build configuration list for PBXNativeTarget "aisignalctl" */;
+			buildPhases = (
+				41E2C4E28E34A273F1BE1968 /* Sources */,
+				3A99D7DE27E8018FCF420512 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EA56F432C77BA0C4AB63DB0B /* PBXTargetDependency */,
+			);
+			name = aisignalctl;
+			packageProductDependencies = (
+			);
+			productName = aisignalctl;
+			productReference = C32B60792060ABCC2687E09E /* aisignalctl */;
+			productType = "com.apple.product-type.tool";
+		};
+		BDDD9E097D9119653B8E677C /* AiSignalLightAppSupportTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D0E4E06F990204BE9E21F089 /* Build configuration list for PBXNativeTarget "AiSignalLightAppSupportTests" */;
+			buildPhases = (
+				D430F17C893A9F9793D1C0C6 /* Sources */,
+				8A73BEC958FFCA40DF971D3D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E867DB5918993D289EED03AD /* PBXTargetDependency */,
+			);
+			name = AiSignalLightAppSupportTests;
+			packageProductDependencies = (
+			);
+			productName = AiSignalLightAppSupportTests;
+			productReference = FC110378B9BCD73AF2EF4F44 /* AiSignalLightAppSupportTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C4A82FE26935D93E3E24091C /* AiSignalLightCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5B82B9ECF6EDD1540F68E9D5 /* Build configuration list for PBXNativeTarget "AiSignalLightCore" */;
+			buildPhases = (
+				4584E15DE0AC93EB2E006CAD /* Sources */,
+				D33CAA6334857BE7C6323289 /* Copy Swift Objective-C Interface Header */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AiSignalLightCore;
+			packageProductDependencies = (
+			);
+			productName = AiSignalLightCore;
+			productReference = 45B7A73E3CA3B74C16CB7891 /* libAiSignalLightCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		422C9D70501301494FA80AEA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2632B49F58EA734E7E62C22E = {
+						ProvisioningStyle = Automatic;
+					};
+					30321F82877C567213C73B6B = {
+						ProvisioningStyle = Automatic;
+					};
+					4CE096D26B65668BD34291B1 = {
+						ProvisioningStyle = Automatic;
+					};
+					6288F918CFAD6F3C6C9FC5F7 = {
+						ProvisioningStyle = Automatic;
+					};
+					BDDD9E097D9119653B8E677C = {
+						ProvisioningStyle = Automatic;
+					};
+					C4A82FE26935D93E3E24091C = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 686E4EF6380D008E828F7ED5 /* Build configuration list for PBXProject "AiSignalLight" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = F06DCCE410A1F5EF22512A26;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				30321F82877C567213C73B6B /* AiSignalLight */,
+				2632B49F58EA734E7E62C22E /* AiSignalLightAppSupport */,
+				BDDD9E097D9119653B8E677C /* AiSignalLightAppSupportTests */,
+				C4A82FE26935D93E3E24091C /* AiSignalLightCore */,
+				4CE096D26B65668BD34291B1 /* AiSignalLightCoreTests */,
+				6288F918CFAD6F3C6C9FC5F7 /* aisignalctl */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA5893AAE1E9A80447482445 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39F14243C4FE3CF9D00B8A21 /* AppIcon.icns in Resources */,
+				57764DDC5EF6B1D692CE4597 /* InfoPlist.strings in Resources */,
+				2B0F519440C4953367BE6ECC /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1BABD1B4179F31C80B3295DD /* Embed aisignalctl */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/aisignalctl",
+			);
+			name = "Embed aisignalctl";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/MacOS/aisignalctl",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\n\nhelper_source=\"$BUILT_PRODUCTS_DIR/aisignalctl\"\nhelper_dest=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/MacOS/aisignalctl\"\n\nif [[ ! -f \"$helper_source\" ]]; then\n  echo \"error: missing helper executable at $helper_source\" >&2\n  exit 1\nfi\n\nmkdir -p \"$(dirname \"$helper_dest\")\"\ncp \"$helper_source\" \"$helper_dest\"\nchmod +x \"$helper_dest\"\n";
+		};
+		5E9D7A40C94FB45E38809E1C /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+		D33CAA6334857BE7C6323289 /* Copy Swift Objective-C Interface Header */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(DERIVED_SOURCES_DIR)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			name = "Copy Swift Objective-C Interface Header";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/include/$(PRODUCT_MODULE_NAME)/$(SWIFT_OBJC_INTERFACE_HEADER_NAME)",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "ditto \"${SCRIPT_INPUT_FILE_0}\" \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		41E2C4E28E34A273F1BE1968 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D99B0D7100A7ADBF10741389 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4584E15DE0AC93EB2E006CAD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2B3F859E8F9F1CE2ED228333 /* AppPaths.swift in Sources */,
+				223FFA4FDE46668C7A1F5E4F /* CodexHookMapper.swift in Sources */,
+				036ABDB5E44F27A6581CDE81 /* HookConfigurationInstaller.swift in Sources */,
+				E91E51906CDEA7346BD16C2E /* SessionAggregator.swift in Sources */,
+				FD18E99A1F42659C441E05F8 /* SignalDocument.swift in Sources */,
+				3E2B63878A6A875418B7F965 /* SignalKind.swift in Sources */,
+				E500CEFD8395325BC9EA443C /* SignalStateStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62E58220B45C3F52C3787E85 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A4A8D383206E267535333F8 /* SessionFolderAccessStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6AE9ABCDD16267C6AEB727A1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3B85CF528E92B2791B884AD5 /* AiSignalLightApp.swift in Sources */,
+				C36344E8E3B3320E933123E6 /* AppDelegate.swift in Sources */,
+				1376EF2EBB4FDFD02DECBEDC /* AppLanguage.swift in Sources */,
+				DC9C3143C2F00572D6D3EC10 /* HookConfigurationAccessStore.swift in Sources */,
+				6118708D7FEA8F73EC3FE7C0 /* IndicatorBarView.swift in Sources */,
+				DD65BE0344246CBF159925FD /* L10n.swift in Sources */,
+				668A933CB060B51BCCEE9E6C /* LocalizationStore.swift in Sources */,
+				1382F4A8C9E6663883B436FA /* LocalizedAppMessage.swift in Sources */,
+				EC390648C52DE1F0A596D5E4 /* LocalizedSignalText.swift in Sources */,
+				5541027AEE71D06CF7BD184F /* OverlayPanelController.swift in Sources */,
+				5FF1514BD2D21E3834E6DCF4 /* PasteboardWriter.swift in Sources */,
+				EE0B5E47D62D2945E3769991 /* RuntimeInfo.swift in Sources */,
+				9BB970AF8ACAA45CC35B8471 /* ScreenGeometry.swift in Sources */,
+				C3A94885F91000C9BE48D5C1 /* SettingsPopoverView.swift in Sources */,
+				8737EEE9340584986BF7BC54 /* SignalColors.swift in Sources */,
+				C848720F3A07A951E16BABE3 /* SignalStore.swift in Sources */,
+				3E15FD85446EBCDE11E7A3CD /* WorkingTraceAnimation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5F62199134C09EFFC9BD5D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C830E28610F7ADBB2B9E10BF /* SignalCoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D430F17C893A9F9793D1C0C6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0CA14D1EA3A153C75BD5B0F /* SessionFolderAccessStoreTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		01E042E403C97EC238BCC61F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C4A82FE26935D93E3E24091C /* AiSignalLightCore */;
+			targetProxy = 2D58CC859DDD9320EC24E95A /* PBXContainerItemProxy */;
+		};
+		5FEF9931EC2C5C3BF2EDBD40 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6288F918CFAD6F3C6C9FC5F7 /* aisignalctl */;
+			targetProxy = 18D8BF4C1B782E9C509E7CB7 /* PBXContainerItemProxy */;
+		};
+		7646078E3CC941A3E6E24CE4 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C4A82FE26935D93E3E24091C /* AiSignalLightCore */;
+			targetProxy = 91AC90385C10EB6CEB83618F /* PBXContainerItemProxy */;
+		};
+		AB4564A90B0275B478432C69 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2632B49F58EA734E7E62C22E /* AiSignalLightAppSupport */;
+			targetProxy = 9DF86802CCDAD585495D3B39 /* PBXContainerItemProxy */;
+		};
+		E867DB5918993D289EED03AD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2632B49F58EA734E7E62C22E /* AiSignalLightAppSupport */;
+			targetProxy = F6723D0885724607CA7A62B3 /* PBXContainerItemProxy */;
+		};
+		EA56F432C77BA0C4AB63DB0B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C4A82FE26935D93E3E24091C /* AiSignalLightCore */;
+			targetProxy = 71DB5F02E81F38845FFA7463 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		423E3A51922D9BF8B3C04DD1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				2B4803AE0EC4536DF8CF18F6 /* en */,
+				ECDF3AC407D2D71757ABC81D /* zh-Hans */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		788971DE232F133AFE912477 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				160D5C0B099495F3EB7771EC /* en */,
+				FB51F924F7F6C9B262079F9E /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		2A9EB01EDC4EC21590BAD0DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightAppSupport;
+				PRODUCT_NAME = AiSignalLightAppSupport;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		4A07581718D1C6941B2967FF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightAppSupportTests;
+				PRODUCT_NAME = AiSignalLightAppSupportTests;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		4C138F5C8EB6641EFE4E47EF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightAppSupportTests;
+				PRODUCT_NAME = AiSignalLightAppSupportTests;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		5731ABEFC7CDBFEC0FC9068E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightCoreTests;
+				PRODUCT_NAME = AiSignalLightCoreTests;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		624A0C1BA730754AEF5942BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightCore;
+				PRODUCT_NAME = AiSignalLightCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		65663CA33302093557C52D32 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		6CF80D22E0CFA81E9B14FDAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Entitlements/aisignalctl.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				INFOPLIST_FILE = "Xcode/aisignalctl-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLight.aisignalctl;
+				PRODUCT_NAME = aisignalctl;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		85F932226CCE9A395D37A578 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightCore;
+				PRODUCT_NAME = AiSignalLightCore;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		8CA2F42E089246A1BD6C4422 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Entitlements/AiSignalLight.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				INFOPLIST_FILE = "Xcode/AiSignalLight-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLight;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = APPL;
+				PRODUCT_NAME = AiSignalLight;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+			};
+			name = Debug;
+		};
+		92BDE4C480473553795F66FB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightAppSupport;
+				PRODUCT_NAME = AiSignalLightAppSupport;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		9A9405F60199D204416003C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Entitlements/aisignalctl.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				INFOPLIST_FILE = "Xcode/aisignalctl-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLight.aisignalctl;
+				PRODUCT_NAME = aisignalctl;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		D082080706A2A2FEF7755A1C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Entitlements/AiSignalLight.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = RD844FU9Q2;
+				INFOPLIST_FILE = "Xcode/AiSignalLight-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLight;
+				PRODUCT_BUNDLE_PACKAGE_TYPE = APPL;
+				PRODUCT_NAME = AiSignalLight;
+				SDKROOT = macosx;
+				SKIP_INSTALL = NO;
+			};
+			name = Release;
+		};
+		E9C84485218E44B424DE36A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_LANGUAGE = en;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		FD895ECB1955CE1FCDCB523E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.shiguanghuxian.AiSignalLightCoreTests;
+				PRODUCT_NAME = AiSignalLightCoreTests;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1AA2B45E825F8FDD64ABD528 /* Build configuration list for PBXNativeTarget "AiSignalLight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA2F42E089246A1BD6C4422 /* Debug */,
+				D082080706A2A2FEF7755A1C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		246791D2141057F61A62ACD9 /* Build configuration list for PBXNativeTarget "AiSignalLightAppSupport" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A9EB01EDC4EC21590BAD0DE /* Debug */,
+				92BDE4C480473553795F66FB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		295148F4D5C7C09567BA4D13 /* Build configuration list for PBXNativeTarget "AiSignalLightCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5731ABEFC7CDBFEC0FC9068E /* Debug */,
+				FD895ECB1955CE1FCDCB523E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5B82B9ECF6EDD1540F68E9D5 /* Build configuration list for PBXNativeTarget "AiSignalLightCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				85F932226CCE9A395D37A578 /* Debug */,
+				624A0C1BA730754AEF5942BF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		686E4EF6380D008E828F7ED5 /* Build configuration list for PBXProject "AiSignalLight" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E9C84485218E44B424DE36A8 /* Debug */,
+				65663CA33302093557C52D32 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		97D6426EAF5559882D593B04 /* Build configuration list for PBXNativeTarget "aisignalctl" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A9405F60199D204416003C5 /* Debug */,
+				6CF80D22E0CFA81E9B14FDAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D0E4E06F990204BE9E21F089 /* Build configuration list for PBXNativeTarget "AiSignalLightAppSupportTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A07581718D1C6941B2967FF /* Debug */,
+				4C138F5C8EB6641EFE4E47EF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 422C9D70501301494FA80AEA /* Project object */;
+}

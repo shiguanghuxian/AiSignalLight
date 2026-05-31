@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+APP_CLI="$ROOT_DIR/dist/AiSignalLight.app/Contents/MacOS/aisignalctl"
+BUILD_CLI="$ROOT_DIR/.build/debug/aisignalctl"
+
+if [[ -x "$APP_CLI" ]]; then
+  exec "$APP_CLI" "$@"
+fi
+
+if [[ -x "$BUILD_CLI" ]]; then
+  exec "$BUILD_CLI" "$@"
+fi
+
+cd "$ROOT_DIR"
+swift run aisignalctl -- "$@"

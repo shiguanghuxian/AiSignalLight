@@ -1,0 +1,95 @@
+"app.menuTitle" = "AI Signal Light";
+
+"language.automatic" = "Auto";
+"language.zhHans" = "中文";
+"language.english" = "English";
+
+"settings.language.title" = "Language";
+"settings.connectAgent.title" = "Connect Agent";
+"settings.manualStatus.title" = "Manual Status";
+"settings.sessionLights.title" = "Session Lights";
+"settings.notchBar.title" = "Notch Bar";
+"settings.width" = "Width";
+"settings.height" = "Height";
+"settings.edgeGap" = "Edge";
+"settings.brightness" = "Brightness";
+"settings.resetDefaults" = "Reset";
+"settings.layout" = "Layout";
+"settings.layout.horizontal" = "Horizontal";
+"settings.layout.vertical" = "Vertical";
+"settings.clearSessions" = "Clear Sessions";
+"settings.quit" = "Quit";
+
+"common.install" = "Install";
+"common.remove" = "Remove";
+
+"session.manual" = "Manual";
+"session.untitled" = "Session";
+"session.folder.openInFinder" = "Open in Finder";
+"session.folder.authorizeAndOpen" = "Authorize and Open";
+"session.folder.noDirectory" = "This session has no available folder.";
+"session.folder.notFound" = "Folder not found: %@";
+"session.folder.opened" = "Opened in Finder: %@";
+"session.folder.openFailed" = "Could not open folder: %@";
+"session.folder.select.title" = "Authorize Session Folder";
+"session.folder.select.message" = "Choose the project folder for this session: %@";
+"session.folder.select.prompt" = "Authorize and Open";
+"session.folder.selectionCancelled" = "The session folder was not authorized.";
+"session.folder.invalidSelection" = "Choose the folder for this session: %@";
+"session.folder.authorizationExpired" = "Folder authorization expired. Choose it again: %@";
+
+"hook.status.installed" = "Connected";
+"hook.status.notInstalled" = "Not installed";
+"hook.status.codexFeatureDisabled" = "Written, but Codex hooks are disabled";
+"hook.message.codexInstalled" = "Codex Hook installed";
+"hook.message.codexInstalledReviewRequired" = "Codex Hook was written. Open the Codex desktop app, or restart Codex CLI and approve the new hook configuration when prompted.";
+"hook.message.codexRemoved" = "Codex Hook removed";
+"hook.message.claudeInstalled" = "Claude Code Hook installed";
+"hook.message.claudeRemoved" = "Claude Code Hook removed";
+"hook.message.selectionCancelled" = "No configuration folder was selected.";
+"hook.message.invalidCodexDirectory" = "Please choose the .codex folder.";
+"hook.message.invalidClaudeDirectory" = "Please choose the .claude folder.";
+"hook.select.codex.title" = "Choose Codex Configuration Folder";
+"hook.select.codex.message" = "Select your .codex folder so AI Signal Light can update hooks.json and config.toml.";
+"hook.select.claude.title" = "Choose Claude Code Configuration Folder";
+"hook.select.claude.message" = "Select your .claude folder so AI Signal Light can update settings.json.";
+"hook.select.prompt" = "Choose";
+
+"indicator.accessibility" = "%@: %@, %@";
+
+"error.cannotOpenLock" = "Cannot open state lock file: %@";
+"error.cannotEncode" = "Cannot encode state file.";
+
+"signal.idle.name" = "Idle";
+"signal.thinking.name" = "Thinking";
+"signal.working.name" = "Working";
+"signal.tool_done.name" = "Tool finished";
+"signal.attention.name" = "Needs attention";
+"signal.done.name" = "Done";
+"signal.permission.name" = "Permission requested";
+"signal.blocked.name" = "Blocked/failed";
+"signal.session_start.name" = "Session started";
+"signal.session_end.name" = "Session ended";
+"signal.off.name" = "Off";
+"signal.turn_end.name" = "Turn ended";
+
+"signal.idle.summary" = "The AI Agent is idle.";
+"signal.thinking.summary" = "The AI Agent received the task and is thinking.";
+"signal.working.summary" = "The AI Agent is using tools, reading or writing files, or running tests.";
+"signal.tool_done.summary" = "A tool call finished, and the overall task is still running.";
+"signal.attention.summary" = "The AI Agent explicitly needs your attention or input.";
+"signal.done.summary" = "The task is complete. Review the final response when ready.";
+"signal.permission.summary" = "The AI Agent is waiting for authorization.";
+"signal.blocked.summary" = "The AI Agent hit a failure or blocker.";
+"signal.session_start.summary" = "A new session has started.";
+"signal.session_end.summary" = "The session ended and returned to idle.";
+"signal.off.summary" = "The indicator has been manually turned off.";
+"signal.turn_end.summary" = "This turn ended and non-urgent working state was cleared.";
+
+"signal.idle.action" = "No action needed.";
+"signal.working.action" = "Wait for it to continue.";
+"signal.attention.action" = "Check the Agent when convenient.";
+"signal.done.action" = "Check the Agent when convenient.";
+"signal.permission.action" = "Please respond soon.";
+"signal.blocked.action" = "Please respond soon.";
+"signal.off.action" = "No action needed.";

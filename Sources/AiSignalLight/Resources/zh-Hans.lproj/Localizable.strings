@@ -1,0 +1,95 @@
+"app.menuTitle" = "AI 状态灯";
+
+"language.automatic" = "自动";
+"language.zhHans" = "中文";
+"language.english" = "English";
+
+"settings.language.title" = "语言";
+"settings.connectAgent.title" = "连接 Agent";
+"settings.manualStatus.title" = "手动状态";
+"settings.sessionLights.title" = "会话灯组";
+"settings.notchBar.title" = "刘海横条";
+"settings.width" = "宽度";
+"settings.height" = "高度";
+"settings.edgeGap" = "贴边";
+"settings.brightness" = "亮度";
+"settings.resetDefaults" = "恢复默认";
+"settings.layout" = "排列";
+"settings.layout.horizontal" = "横排";
+"settings.layout.vertical" = "竖排";
+"settings.clearSessions" = "清除会话";
+"settings.quit" = "退出";
+
+"common.install" = "安装";
+"common.remove" = "移除";
+
+"session.manual" = "手动";
+"session.untitled" = "会话";
+"session.folder.openInFinder" = "在 Finder 中打开";
+"session.folder.authorizeAndOpen" = "授权并打开";
+"session.folder.noDirectory" = "这个会话没有可用目录。";
+"session.folder.notFound" = "目录不存在：%@";
+"session.folder.opened" = "已在 Finder 打开：%@";
+"session.folder.openFailed" = "无法打开目录：%@";
+"session.folder.select.title" = "授权会话文件夹";
+"session.folder.select.message" = "请选择这个会话对应的项目文件夹：%@";
+"session.folder.select.prompt" = "授权并打开";
+"session.folder.selectionCancelled" = "未授权会话文件夹。";
+"session.folder.invalidSelection" = "请选择会话对应目录：%@";
+"session.folder.authorizationExpired" = "文件夹授权已失效，请重新选择：%@";
+
+"hook.status.installed" = "已连接";
+"hook.status.notInstalled" = "未安装";
+"hook.status.codexFeatureDisabled" = "已写入，Codex hooks 开关未开启";
+"hook.message.codexInstalled" = "Codex Hook 已安装";
+"hook.message.codexInstalledReviewRequired" = "Codex Hook 已写入。请打开 Codex 桌面 App，或重启 Codex 命令行，并按提示审核确认新的 Hook 配置。";
+"hook.message.codexRemoved" = "Codex Hook 已移除";
+"hook.message.claudeInstalled" = "Claude Code Hook 已安装";
+"hook.message.claudeRemoved" = "Claude Code Hook 已移除";
+"hook.message.selectionCancelled" = "未选择配置目录。";
+"hook.message.invalidCodexDirectory" = "请选择 .codex 文件夹。";
+"hook.message.invalidClaudeDirectory" = "请选择 .claude 文件夹。";
+"hook.select.codex.title" = "选择 Codex 配置目录";
+"hook.select.codex.message" = "请选择你的 .codex 文件夹，AI 状态灯将更新 hooks.json 和 config.toml。";
+"hook.select.claude.title" = "选择 Claude Code 配置目录";
+"hook.select.claude.message" = "请选择你的 .claude 文件夹，AI 状态灯将更新 settings.json。";
+"hook.select.prompt" = "选择";
+
+"indicator.accessibility" = "%@：%@，%@";
+
+"error.cannotOpenLock" = "无法打开状态锁文件：%@";
+"error.cannotEncode" = "无法编码状态文件。";
+
+"signal.idle.name" = "空闲";
+"signal.thinking.name" = "思考中";
+"signal.working.name" = "工作中";
+"signal.tool_done.name" = "工具完成";
+"signal.attention.name" = "需要关注";
+"signal.done.name" = "已完成";
+"signal.permission.name" = "请求权限";
+"signal.blocked.name" = "阻塞/失败";
+"signal.session_start.name" = "会话开始";
+"signal.session_end.name" = "会话结束";
+"signal.off.name" = "关闭";
+"signal.turn_end.name" = "本轮结束";
+
+"signal.idle.summary" = "AI Agent 当前空闲。";
+"signal.thinking.summary" = "AI Agent 已收到任务，正在思考。";
+"signal.working.summary" = "AI Agent 正在使用工具、读写文件或运行测试。";
+"signal.tool_done.summary" = "一次工具调用已结束，整体任务仍在继续。";
+"signal.attention.summary" = "AI Agent 明确需要你看一眼或继续输入。";
+"signal.done.summary" = "任务已完成，建议查看最终答复。";
+"signal.permission.summary" = "AI Agent 正在等待授权。";
+"signal.blocked.summary" = "AI Agent 遇到失败或无法继续的阻塞。";
+"signal.session_start.summary" = "新的会话已开始。";
+"signal.session_end.summary" = "会话已结束，回到空闲。";
+"signal.off.summary" = "指示灯已手动关闭。";
+"signal.turn_end.summary" = "当前回合结束，清除非紧急工作态。";
+
+"signal.idle.action" = "不用处理。";
+"signal.working.action" = "等待它继续运行。";
+"signal.attention.action" = "方便时回到 Agent 看一眼。";
+"signal.done.action" = "方便时回到 Agent 看一眼。";
+"signal.permission.action" = "请尽快处理。";
+"signal.blocked.action" = "请尽快处理。";
+"signal.off.action" = "不用处理。";
