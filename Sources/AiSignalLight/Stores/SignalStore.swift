@@ -74,7 +74,7 @@ final class SignalStore: ObservableObject {
         return document.sessions
             .map { key, record in
                 let workingDirectory = record.resolvedWorkingDirectory(sessionKey: key)
-                IndicatorLight(
+                return IndicatorLight(
                     id: key,
                     title: SessionDisplayTitleResolver.title(
                         sessionKey: key,

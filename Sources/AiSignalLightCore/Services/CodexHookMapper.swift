@@ -146,6 +146,15 @@ public enum CodexHookMapper {
         return normalizedDirectory(fallback, relativeTo: nil)
     }
 
+    public static func successStdoutData(for input: HookInput) -> Data? {
+        switch input.eventName.trimmingCharacters(in: .whitespacesAndNewlines) {
+        case "Stop", "SubagentStop":
+            return Data("{\"continue\":true}\n".utf8)
+        default:
+            return nil
+        }
+    }
+
     private static func eventFromArguments(_ argv: [String]) -> String? {
         for (index, value) in argv.enumerated() {
             if (value == "--event" || value == "-e"), index + 1 < argv.count {

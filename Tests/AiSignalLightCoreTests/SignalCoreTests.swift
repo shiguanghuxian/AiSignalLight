@@ -27,6 +27,28 @@ final class SignalCoreTests: XCTestCase {
         XCTAssertEqual(CodexHookMapper.chooseSignal(for: input), .turnEnd)
     }
 
+    func testStopHookSuccessOutputIsValidJSON() throws {
+        let input = HookInput(eventName: "Stop", payload: [:])
+        let output = try XCTUnwrap(CodexHookMapper.successStdoutData(for: input))
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: output) as? [String: Any])
+
+        XCTAssertEqual(object["continue"] as? Bool, true)
+    }
+
+    func testSubagentStopHookSuccessOutputIsValidJSON() throws {
+        let input = HookInput(eventName: "SubagentStop", payload: [:])
+        let output = try XCTUnwrap(CodexHookMapper.successStdoutData(for: input))
+        let object = try XCTUnwrap(JSONSerialization.jsonObject(with: output) as? [String: Any])
+
+        XCTAssertEqual(object["continue"] as? Bool, true)
+    }
+
+    func testNonStopHookSuccessOutputIsEmpty() {
+        XCTAssertNil(CodexHookMapper.successStdoutData(for: HookInput(eventName: "PreToolUse", payload: [:])))
+        XCTAssertNil(CodexHookMapper.successStdoutData(for: HookInput(eventName: "PostToolUse", payload: [:])))
+        XCTAssertNil(CodexHookMapper.successStdoutData(for: HookInput(eventName: "UserPromptSubmit", payload: [:])))
+    }
+
     func testFailedPayloadMapsToBlocked() {
         let input = HookInput(eventName: "PostToolUse", payload: ["status": "failed"])
 
@@ -229,7 +251,39 @@ final class SignalCoreTests: XCTestCase {
         XCTAssertTrue(hooksText.contains("echo keep-me"))
         XCTAssertTrue(hooksText.contains("aisignalctl codex-hook PreToolUse"))
         XCTAssertTrue(hooksText.contains("aisignalctl codex-hook PermissionRequest"))
-        XCTAssertTrue(configText.contains("codex_hooks = true"))
+        XCTAssertTrue(configText.contains("hooks = true"))
+        XCTAssertFalse(configText.contains("codex_hooks ="))
+    }
+
+    func testCodexHookInstallUpgradesHooksFalseAndRemovesDeprecatedFeature() throws {
+        let root = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("AiSignalLightHookFeatureMigrationTests-\(UUID().uuidString)", isDirectory: true)
+        let hooksFile = root.appendingPathComponent(".codex/hooks.json")
+        let configFile = root.appendingPathComponent(".codex/config.toml")
+        let claudeFile = root.appendingPathComponent(".claude/settings.json")
+        try FileManager.default.createDirectory(at: hooksFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try """
+        [features]
+        hooks = false
+        codex_hooks = true
+
+        [model_providers.test]
+        name = "keep-me"
+        """.write(to: configFile, atomically: true, encoding: .utf8)
+
+        let installer = HookConfigurationInstaller(
+            codexHooksFile: hooksFile,
+            codexConfigFile: configFile,
+            claudeSettingsFile: claudeFile
+        )
+
+        let status = try installer.installCodex(commandPrefix: "/tmp/aisignalctl")
+        let configText = try String(contentsOf: configFile, encoding: .utf8)
+
+        XCTAssertTrue(status.isInstalled)
+        XCTAssertTrue(configText.contains("hooks = true"))
+        XCTAssertFalse(configText.contains("codex_hooks ="))
+        XCTAssertTrue(configText.contains("[model_providers.test]"))
     }
 
     func testCodexHookStatusDetectsDisabledFeature() throws {
@@ -253,6 +307,26 @@ final class SignalCoreTests: XCTestCase {
         }
         """.write(to: hooksFile, atomically: true, encoding: .utf8)
         try "[features]\ncodex_hooks = false\n".write(to: configFile, atomically: true, encoding: .utf8)
+
+        let installer = HookConfigurationInstaller(
+            codexHooksFile: hooksFile,
+            codexConfigFile: configFile,
+            claudeSettingsFile: claudeFile
+        )
+
+        let status = installer.status(for: .codex, commandPrefix: "/tmp/aisignalctl")
+        XCTAssertFalse(status.isInstalled)
+        XCTAssertEqual(status.connectionState, .codexFeatureDisabled)
+    }
+
+    func testCodexHookStatusIgnoresDeprecatedFeatureKey() throws {
+        let root = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("AiSignalLightDeprecatedHookFeatureTests-\(UUID().uuidString)", isDirectory: true)
+        let hooksFile = root.appendingPathComponent(".codex/hooks.json")
+        let configFile = root.appendingPathComponent(".codex/config.toml")
+        let claudeFile = root.appendingPathComponent(".claude/settings.json")
+        try writeInstalledCodexHooks(to: hooksFile)
+        try "[features]\ncodex_hooks = true\n".write(to: configFile, atomically: true, encoding: .utf8)
 
         let installer = HookConfigurationInstaller(
             codexHooksFile: hooksFile,
@@ -352,5 +426,31 @@ final class SignalCoreTests: XCTestCase {
         settingsText = try String(contentsOf: claudeFile, encoding: .utf8)
         XCTAssertTrue(settingsText.contains("echo keep-me"))
         XCTAssertFalse(settingsText.contains("aisignalctl codex-hook"))
+    }
+
+    private func writeInstalledCodexHooks(to url: URL, commandPrefix: String = "/tmp/aisignalctl") throws {
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let events = [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PostToolUse",
+            "PermissionRequest",
+            "Stop",
+            "SessionEnd"
+        ]
+        let eventEntries = events.map { event in
+            """
+                "\(event)": [{"hooks": [{"type": "command", "command": "\(commandPrefix) codex-hook \(event)"}], "matcher": ""}]
+            """
+        }.joined(separator: ",\n")
+
+        try """
+        {
+          "hooks": {
+        \(eventEntries)
+          }
+        }
+        """.write(to: url, atomically: true, encoding: .utf8)
     }
 }

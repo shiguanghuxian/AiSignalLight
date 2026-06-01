@@ -296,25 +296,43 @@ public final class HookConfigurationInstaller {
         var inFeatures = false
 
         for index in lines.indices {
-            let trimmed = lines[index].trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("[") && trimmed.hasSuffix("]") {
+            if let sectionName = tomlSectionName(in: lines[index]) {
                 if inFeatures {
                     featuresEnd = index
                     inFeatures = false
                 }
-                if trimmed == "[features]" {
+                if sectionName == "features" {
                     featuresStart = index
                     inFeatures = true
                     featuresEnd = lines.count
                 }
-            } else if inFeatures, trimmed.hasPrefix("codex_hooks") {
-                lines[index] = "codex_hooks = true"
-                return joinedTOMLLines(lines)
             }
         }
 
         if let featuresStart {
-            lines.insert("codex_hooks = true", at: min(featuresStart + 1, featuresEnd))
+            let featureLines = Array(lines[(featuresStart + 1)..<featuresEnd])
+            var normalizedFeatureLines: [String] = []
+            var didWriteHooks = false
+
+            for line in featureLines {
+                switch tomlKey(in: line) {
+                case "hooks":
+                    if !didWriteHooks {
+                        normalizedFeatureLines.append("hooks = true")
+                        didWriteHooks = true
+                    }
+                case "codex_hooks":
+                    continue
+                default:
+                    normalizedFeatureLines.append(line)
+                }
+            }
+
+            if !didWriteHooks {
+                normalizedFeatureLines.insert("hooks = true", at: 0)
+            }
+
+            lines.replaceSubrange((featuresStart + 1)..<featuresEnd, with: normalizedFeatureLines)
             return joinedTOMLLines(lines)
         }
 
@@ -322,7 +340,7 @@ public final class HookConfigurationInstaller {
             lines.append("")
         }
         lines.append("[features]")
-        lines.append("codex_hooks = true")
+        lines.append("hooks = true")
         return joinedTOMLLines(lines)
     }
 
@@ -333,20 +351,63 @@ public final class HookConfigurationInstaller {
     private func codexHooksFeatureEnabled(_ text: String) -> Bool {
         var inFeatures = false
         for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            if trimmed.hasPrefix("[") && trimmed.hasSuffix("]") {
-                inFeatures = trimmed == "[features]"
+            if let sectionName = tomlSectionName(in: String(line)) {
+                inFeatures = sectionName == "features"
                 continue
             }
-            if inFeatures, trimmed.hasPrefix("codex_hooks") {
-                return trimmed
-                    .split(separator: "=", maxSplits: 1)
-                    .last?
-                    .trimmingCharacters(in: .whitespacesAndNewlines)
-                    .lowercased() == "true"
+            if inFeatures, tomlKey(in: String(line)) == "hooks" {
+                return tomlBooleanValue(in: String(line)) == true
             }
         }
         return false
+    }
+
+    private func tomlSectionName(in line: String) -> String? {
+        let uncommented = line.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)
+            .first?
+            .trimmingCharacters(in: .whitespaces)
+        guard let uncommented,
+              uncommented.hasPrefix("["),
+              uncommented.hasSuffix("]"),
+              !uncommented.hasPrefix("[["),
+              !uncommented.hasSuffix("]]") else {
+            return nil
+        }
+
+        return String(uncommented.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)
+    }
+
+    private func tomlKey(in line: String) -> String? {
+        let trimmed = line.trimmingCharacters(in: .whitespaces)
+        guard !trimmed.isEmpty,
+              !trimmed.hasPrefix("#"),
+              !trimmed.hasPrefix("//"),
+              let equalsIndex = trimmed.firstIndex(of: "=") else {
+            return nil
+        }
+
+        let key = trimmed[..<equalsIndex].trimmingCharacters(in: .whitespaces)
+        return key.isEmpty ? nil : key
+    }
+
+    private func tomlBooleanValue(in line: String) -> Bool? {
+        let parts = line.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+        guard parts.count == 2 else { return nil }
+
+        let value = parts[1]
+            .split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false)
+            .first?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+
+        switch value {
+        case "true":
+            return true
+        case "false":
+            return false
+        default:
+            return nil
+        }
     }
 
     private static let codexEvents = [

@@ -93,7 +93,7 @@ AiSignalLight.app/Contents/MacOS/aisignalctl
 
 应用窗口里的 Hook 按钮会自动写入：
 
-- Codex：`~/.codex/hooks.json`，并开启 `~/.codex/config.toml` 的 `codex_hooks`
+- Codex：`~/.codex/hooks.json`，并开启 `~/.codex/config.toml` 的 `hooks`
 - Claude Code：`~/.claude/settings.json`
 
 为兼容 Mac App Store 沙盒，首次安装 Hook 时应用会要求你显式选择 `.codex` 或 `.claude` 配置目录，然后再写入对应文件。

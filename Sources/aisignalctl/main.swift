@@ -82,7 +82,14 @@ struct AISignalCtl {
             workingDirectory: workingDirectory,
             ttl: ttl
         )
-        print("session=\(key) signal=\(signal.rawValue) aggregate=\(document.signal.rawValue)")
+
+        if isVerboseHook(arguments: arguments) {
+            fputs("session=\(key) signal=\(signal.rawValue) aggregate=\(document.signal.rawValue)\n", stderr)
+        }
+
+        if let output = CodexHookMapper.successStdoutData(for: input) {
+            FileHandle.standardOutput.write(output)
+        }
     }
 
     private static func printStatus() throws {
@@ -155,5 +162,16 @@ struct AISignalCtl {
             return nil
         }
         return value
+    }
+
+    private static func isVerboseHook(arguments: [String]) -> Bool {
+        if arguments.contains("--verbose") {
+            return true
+        }
+
+        let raw = ProcessInfo.processInfo.environment["AISIGNAL_HOOK_VERBOSE"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+        return raw == "1" || raw == "true" || raw == "yes"
     }
 }
